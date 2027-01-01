@@ -1,0 +1,335 @@
+{
+  "approvedAt": "2027-01-01T12:59:37.132Z",
+  "frames": {
+    "home.png": {
+      "sha256": "a59a2bc3eab8d4e3f86b0af8dd501ffe02f69133bdba948e2f42019ce37911c9",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:30.359Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "marked.png": {
+      "sha256": "7a47c2a708c698cdb7c8c9078fc80ebeec93e3cd113fc920affb63afc112c0d7",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:30.961Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/marked",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "region.png": {
+      "sha256": "f0722a93157a03e85ae7d67820cb40f46b07aab573e9eb09511640e9cf7487fe",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:31.561Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/region",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "all.png": {
+      "sha256": "a5c1535d4f5e735b4e2e11260a0ebd82e9d025ac82ad24bf59ca4921b273d3e1",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:32.163Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/all",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "component.png": {
+      "sha256": "a1c607de24bbc281bf5c7dcb72ca45065c53ef2220bb5e1ceccb8c6638e56e88",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:32.754Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/component",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "same-site-frame.png": {
+      "sha256": "532f4cec26f346cd4d45c6da91e3f60acf81ba58f2db46ff502dfcef48a62172",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:33.361Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/same-site-frame",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "other-site-frame.png": {
+      "sha256": "b3b4be627f16cc33c9d0af374e7dffa9ae628da3a0227f05caa9087eeb3e6b9a",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:33.975Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/other-site-frame",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "icon.png": {
+      "sha256": "f2f3a4b2f13159356b687d4e672d9ca0949e058a7d50704e1c3f5cb11d87b13c",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:34.576Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/icon",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "text-shadow.png": {
+      "sha256": "cea412c1ecd8a9b1ec8b0d4f451adfc979e7e3ccb341f386f1d7c368ae9476ae",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:35.175Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/text-shadow",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "filter.png": {
+      "sha256": "337ec6a037ed58b6e2fa35f5ab239fbcc3cd131f5cca9558a7665581d7436b6f",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:35.778Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/filter",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    },
+    "stops.png": {
+      "sha256": "e94d8239a989c01382248533e081bfda6a38a26b13aa1463a8477c445fe39fe7",
+      "approvedAt": "2027-01-01T12:59:37.132Z",
+      "captureRunId": "37e54dac-e1f1-459d-8a67-c3220ef6bfad",
+      "capturedAt": "2027-01-01T12:59:36.362Z",
+      "commit": "6ac4eb55df814ccb6bccefbf857cd9a56549415f",
+      "dirty": true,
+      "capture": {
+        "url": "http://localhost:3000/stops",
+        "mode": "fullPage",
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        }
+      },
+      "environment": {
+        "os": "linux",
+        "arch": "x64",
+        "browser": {
+          "name": "Chrome",
+          "version": "159.0.8154.58"
+        },
+        "cli": "0.24.1"
+      },
+      "ignore": {
+        "selectors": "bcfe8b782165460347771099ced1646f92dbd546e792d48e9d7bf044c8222c20",
+        "rects": [],
+        "elements": []
+      }
+    }
+  }
+}
