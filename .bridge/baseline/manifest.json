@@ -1,12 +1,12 @@
 {
-  "approvedAt": "2027-01-01T13:01:06.538Z",
+  "approvedAt": "2027-01-01T13:40:29.921Z",
   "frames": {
     "home.png": {
       "sha256": "a59a2bc3eab8d4e3f86b0af8dd501ffe02f69133bdba948e2f42019ce37911c9",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:00:56.767Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:52.112Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/",
@@ -21,7 +21,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
@@ -43,10 +43,10 @@
     },
     "marked.png": {
       "sha256": "32aaacf09c2f002115b42a6c3498de05d2bf2183773a368b6f77a27cc2d47c1c",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:00:57.719Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:52.917Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/marked",
@@ -61,7 +61,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
@@ -98,10 +98,10 @@
     },
     "region.png": {
       "sha256": "aef7bd8e88fb5a6aac49d952ff353a2ec4eb050a285f772a6e262e3802181af3",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:00:58.505Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:53.621Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/region",
@@ -116,7 +116,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
@@ -138,10 +138,10 @@
     },
     "component.png": {
       "sha256": "d6c6582da194cbb56e7a254723b78083033435958e4efac201b0dd94405b9fc8",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:01:00.139Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:54.378Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/component",
@@ -156,7 +156,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
@@ -207,10 +207,10 @@
     },
     "same-site-frame.png": {
       "sha256": "85e54c52a3ef3808fce83cf5e12f191db6163bb022bcef6a2402cf16d180380c",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:01:01.062Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:55.160Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/same-site-frame",
@@ -225,7 +225,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
@@ -269,10 +269,10 @@
     },
     "other-site-frame.png": {
       "sha256": "004e0985decc2bf4a0c0da64a00c30e1a9f5ee896d9c5cc8c49b2d6a3344201b",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:01:01.988Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:55.970Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/other-site-frame",
@@ -287,7 +287,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
@@ -324,10 +324,10 @@
     },
     "icon.png": {
       "sha256": "5e55ed42c125963182bf9eb6461c6087e890d2f7ee5d23230cc3c69effb93042",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:01:02.837Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:56.729Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/icon",
@@ -342,7 +342,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
@@ -379,10 +379,10 @@
     },
     "text-shadow.png": {
       "sha256": "dc74c83f8d6abe55132eb3509701e963eb5349e63ad98cc29720bdc411364b54",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:01:03.670Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:57.492Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/text-shadow",
@@ -397,7 +397,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
@@ -441,10 +441,10 @@
     },
     "filter.png": {
       "sha256": "a7d7047ad1bf83832f84e521426f20b5b86f45c5447776527b9ffcf0444d0abf",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:01:04.514Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:58.257Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/filter",
@@ -459,7 +459,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
@@ -495,11 +495,11 @@
       }
     },
     "stops.png": {
-      "sha256": "2aa2050d4adc5bfb78fec215003a7687a67345e184493a49bba028fcce5decf7",
-      "approvedAt": "2027-01-01T13:01:06.538Z",
-      "captureRunId": "a4eee70c-36ea-4812-bf0e-0c273fcf946d",
-      "capturedAt": "2027-01-01T13:01:05.389Z",
-      "commit": "451f4dd8a79c6271bf60d9bfc034ed1c556a44db",
+      "sha256": "a97247d090b322f39e080507996d7283c61d8fe5d5c12fe7855c9aa20ea37dfb",
+      "approvedAt": "2027-01-01T13:40:29.921Z",
+      "captureRunId": "dc535fad-a269-4bc3-9fb4-640805272378",
+      "capturedAt": "2027-01-01T13:39:59.038Z",
+      "commit": "a03d79949ee9b90fa74a57100b25b089d86132f2",
       "dirty": true,
       "capture": {
         "url": "http://localhost:3000/stops",
@@ -514,7 +514,7 @@
         "arch": "x64",
         "browser": {
           "name": "Chrome",
-          "version": "159.0.8154.112"
+          "version": "159.0.8154.58"
         },
         "cli": "0.25.0"
       },
