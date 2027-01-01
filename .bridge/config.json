@@ -42,18 +42,6 @@
       "capture": "fullPage"
     },
     {
-      "label": "/all",
-      "screenshot": "all.png",
-      "frameId": "fr_rploeuewn52amcanjms4tb",
-      "mode": "baseline",
-      "route": "/all",
-      "viewport": {
-        "width": 1440,
-        "height": 900
-      },
-      "capture": "fullPage"
-    },
-    {
       "label": "/component",
       "screenshot": "component.png",
       "frameId": "fr_7nfznp7qv4m6lsw3v55x7e",
