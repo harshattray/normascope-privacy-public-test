@@ -1,6 +1,10 @@
 name: Approve baseline
 on:
   workflow_dispatch:
+    inputs:
+      approve_anyway:
+        description: Approve anyway, using the screenshots already reviewed for this commit
+        type: boolean
   pull_request:
     types: [labeled]
 permissions:
@@ -9,22 +13,156 @@ permissions:
   actions: read
 jobs:
   approve:
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'normascope-approve'
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'normascope-approve' || github.event.label.name == 'normascope-approve-anyway'
     runs-on: ubuntu-latest
+    env:
+      APPROVE_ANYWAY: ${{ github.event.label.name == 'normascope-approve-anyway' || inputs.approve_anyway == true }}
+      FROM_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
     steps:
+      - if: env.FROM_FORK == 'true'
+        run: |
+          echo "::error::Baseline not approved. This pull request comes from a fork, so this job takes no screenshots and commits nothing. After reviewing its code, push it to a branch in this repository, open a pull request from that branch, and add the label there."
+          exit 1
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      # The check runs on this branch merged into its target. Approve only when both are the same page.
+      - run: |
+          targets="$GITHUB_BASE_REF"
+          if [ -z "$targets" ]; then
+            targets=$(gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f "head=$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" --jq '.[].base.ref')
+          fi
+          stale=""
+          for target in $targets; do
+            changed=$(git diff --name-only "HEAD...origin/$target")
+            if [ -n "$changed" ]; then stale="$target"; fi
+          done
+          if [ -z "$stale" ]; then exit 0; fi
+          note="Baseline not approved. The target branch ($stale) has changes that this branch does not have, so the check could compare a different page. Merge $stale into this branch and wait for the new check. If the change is still intended, approve again."
+          echo "::error::$note"
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then exit 1; fi
+          body="<!-- normascope-sticky-comment -->
+          $note"
+          me=$(gh api graphql -f query='{viewer{login}}' --jq .data.viewer.login)
+          ids=$(ME="$me" gh api --paginate "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments?per_page=100" --jq '.[] | select(.user.login == env.ME and (.body | startswith("<!-- normascope-sticky-comment -->"))) | .id')
+          id=$(echo "$ids" | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api --silent -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -f body="$body"
+          else
+            gh pr comment "${{ github.event.pull_request.number }}" --body "$body"
+          fi
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Approve anyway: use the screenshots that were reviewed for this commit. Nothing is captured again.
+      - if: env.APPROVE_ANYWAY == 'true'
+        run: |
+          name="normascope-review-$(git rev-parse HEAD)"
+          sets=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$name&per_page=100" --jq '[.artifacts[] | select(.workflow_run.head_repository_id == .workflow_run.repository_id)] | if length == 0 then empty elif all(.expired) then "expired" else (.[] | select(.expired | not) | .id) end')
+          if [ "$sets" = expired ]; then
+            title="Baseline not approved. The screenshots reviewed for this commit have expired, so they can no longer be approved."
+            next="Run the usual baseline approval again to take new ones. If it stops, review the linked screenshots before approving anyway."
+          elif [ -z "$sets" ]; then
+            title="Baseline not approved. There are no screenshots waiting for review for this commit."
+            next="Run the usual baseline approval first. If it stops, review the linked screenshots before approving anyway."
+          else
+            reviewed=""
+            same=true
+            for id in $sets; do
+              dir="$RUNNER_TEMP/review-$id"
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$dir.zip"
+              unzip -q "$dir.zip" -d "$dir"
+              if [ -n "$reviewed" ] && ! diff -rq --exclude=manifest.json "$reviewed/screenshots" "$dir/screenshots"; then same=false; fi
+              reviewed="$dir"
+            done
+            if [ "$same" = true ]; then
+              rm -rf .bridge/screenshots .bridge/.cache/ignore
+              mkdir -p .bridge/.cache
+              cp -R "$reviewed/screenshots" .bridge/
+              if [ -d "$reviewed/.cache/ignore" ]; then cp -R "$reviewed/.cache/ignore" .bridge/.cache/; fi
+              exit 0
+            fi
+            title="Baseline not approved. This commit has more than one set of screenshots, and they are different."
+            next="Push a new commit and run the usual baseline approval once. If it stops, review the linked screenshots before approving anyway."
+          fi
+          echo "::error::$title $next"
+          note="$title
+
+          $next"
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then exit 1; fi
+          body="<!-- normascope-sticky-comment -->
+          $note"
+          me=$(gh api graphql -f query='{viewer{login}}' --jq .data.viewer.login)
+          ids=$(ME="$me" gh api --paginate "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments?per_page=100" --jq '.[] | select(.user.login == env.ME and (.body | startswith("<!-- normascope-sticky-comment -->"))) | .id')
+          id=$(echo "$ids" | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api --silent -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -f body="$body"
+          else
+            gh pr comment "${{ github.event.pull_request.number }}" --body "$body"
+          fi
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       - run: npm install
+        if: env.APPROVE_ANYWAY != 'true'
       - run: npm start &
+        if: env.APPROVE_ANYWAY != 'true'
       - run: npx --yes wait-on http://localhost:3000
+        if: env.APPROVE_ANYWAY != 'true'
       # Only where Chrome or Edge is not already installed:
       - run: npx playwright install chromium
-      - run: npx norma-scope@0.24.1 capture
-      - run: npx norma-scope@0.24.1 baseline approve
+        if: env.APPROVE_ANYWAY != 'true'
+      - run: npx norma-scope@0.25.0 capture
+        if: env.APPROVE_ANYWAY != 'true'
+      - id: approve
+        if: env.APPROVE_ANYWAY != 'true'
+        run: npx norma-scope@0.25.0 baseline approve
+      - id: review
+        if: always() && steps.approve.outputs.review != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: normascope-review-${{ steps.approve.outputs.commit }}
+          path: |
+            .bridge/screenshots/
+            .bridge/.cache/ignore/
+          include-hidden-files: true
+      - if: always() && steps.review.outputs.artifact-url != ''
+        run: |
+          echo "::error::Baseline approval stopped. Nothing was committed. $REASON"
+          note="Baseline approval stopped. Nothing was committed.
+
+          $REASON
+
+          [Review the screenshots (ZIP)]($SCREENSHOTS)
+
+          - If the page is wrong, fix it and approve again.
+          - If this is intentional, add the **normascope-approve-anyway** label or run the workflow manually with **Approve anyway** checked.
+
+          This approves exactly the screenshots you reviewed, for this commit only.
+
+          If the label doesn't exist, create it once in your repository."
+          echo "$note"
+          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then exit 0; fi
+          body="<!-- normascope-sticky-comment -->
+          $note"
+          me=$(gh api graphql -f query='{viewer{login}}' --jq .data.viewer.login)
+          ids=$(ME="$me" gh api --paginate "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments?per_page=100" --jq '.[] | select(.user.login == env.ME and (.body | startswith("<!-- normascope-sticky-comment -->"))) | .id')
+          id=$(echo "$ids" | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api --silent -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -f body="$body"
+          else
+            gh pr comment "${{ github.event.pull_request.number }}" --body "$body"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REASON: ${{ steps.approve.outputs.review }}
+          SCREENSHOTS: ${{ steps.review.outputs.artifact-url }}
+      - run: npx norma-scope@0.25.0 baseline approve --yes
+        if: env.APPROVE_ANYWAY == 'true'
       - uses: actions/upload-artifact@v4
         with:
           name: approved-baseline
@@ -57,10 +195,19 @@ jobs:
               break
             fi
           done
-          gh pr comment ${{ github.event.pull_request.number }} --edit-last --create-if-none --body "$note"
+          body="<!-- normascope-sticky-comment -->
+          $note"
+          me=$(gh api graphql -f query='{viewer{login}}' --jq .data.viewer.login)
+          ids=$(ME="$me" gh api --paginate "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments?per_page=100" --jq '.[] | select(.user.login == env.ME and (.body | startswith("<!-- normascope-sticky-comment -->"))) | .id')
+          id=$(echo "$ids" | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api --silent -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -f body="$body"
+          else
+            gh pr comment "${{ github.event.pull_request.number }}" --body "$body"
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
-      - if: github.event_name == 'pull_request'
-        run: gh pr edit ${{ github.event.pull_request.number }} --remove-label normascope-approve
+      - if: always() && github.event_name == 'pull_request' && env.FROM_FORK != 'true'
+        run: gh pr edit ${{ github.event.pull_request.number }} --remove-label "${{ github.event.label.name }}"
         env:
           GH_TOKEN: ${{ github.token }}
