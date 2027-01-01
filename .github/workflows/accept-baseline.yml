@@ -14,6 +14,15 @@ jobs:
   accept:
     runs-on: ubuntu-latest
     steps:
+      - run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq 'select((.number | tostring) == env.PR) | .head.repo.full_name')
+          if [ "$head" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::Pull request #$PR comes from a fork. This workflow cannot approve its baselines. To approve them manually, run the following on the fork's branch. This approves every baseline page in the project, including pages you did not accept.%0Anpx norma-scope capture && npx norma-scope baseline approve"
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pull_request }}
       - uses: actions/checkout@v4
       - run: gh pr checkout "$PR"
         env:
@@ -23,7 +32,7 @@ jobs:
         with:
           node-version: 20
       - id: accept
-        run: npx norma-scope@0.24.1 baseline accept --pull-request "$PR"
+        run: npx norma-scope@0.25.0 baseline accept --pull-request "$PR"
         env:
           NORMASCOPE_CLOUD_URL: https://www.normascope.com
           NORMASCOPE_ORG_KEY: ${{ secrets.NORMASCOPE_BASELINE_KEY }}
@@ -56,7 +65,16 @@ jobs:
               break
             fi
           done
-          gh pr comment "$PR" --edit-last --create-if-none --body "$note"
+          body="<!-- normascope-sticky-comment -->
+          $note"
+          me=$(gh api graphql -f query='{viewer{login}}' --jq .data.viewer.login)
+          ids=$(ME="$me" gh api --paginate "repos/${{ github.repository }}/issues/$PR/comments?per_page=100" --jq '.[] | select(.user.login == env.ME and (.body | startswith("<!-- normascope-sticky-comment -->"))) | .id')
+          id=$(echo "$ids" | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api --silent -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -f body="$body"
+          else
+            gh pr comment "$PR" --body "$body"
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ inputs.pull_request }}

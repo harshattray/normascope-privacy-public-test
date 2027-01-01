@@ -18,7 +18,7 @@ jobs:
       - run: npx --yes wait-on http://localhost:3000
       # Only where Chrome or Edge is not already installed:
       - run: npx playwright install chromium
-      - run: npx norma-scope@0.24.1 check --json --strict
+      - run: npx norma-scope@0.25.0 check --json --strict
       - id: report
         if: always()
         uses: actions/upload-artifact@v4
@@ -40,15 +40,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - if: always()
-        run: npx norma-scope@0.24.1 ci comment --strict > pr-comment.md
+        run: npx norma-scope@0.25.0 ci comment --strict > pr-comment.md
         env:
           NORMA_REPORT_URL: ${{ steps.report.outputs.artifact-url }}
       - if: always()
+        run: cat pr-comment.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
         run: |
-          if grep -q normascope-quiet-pass pr-comment.md; then
-            gh pr comment ${{ github.event.pull_request.number }} --edit-last --body-file pr-comment.md || true
-          else
-            gh pr comment ${{ github.event.pull_request.number }} --edit-last --create-if-none --body-file pr-comment.md
+          note="Normascope could not post its comment. This pull request comes from a fork, so this does not change the result. The result is in this run's summary."
+          if [ "$FROM_FORK" = true ]; then trap 'echo "::notice::$note"; exit 0' ERR; fi
+          me=$(gh api graphql -f query='{viewer{login}}' --jq .data.viewer.login)
+          ids=$(ME="$me" gh api --paginate "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments?per_page=100" --jq '.[] | select(.user.login == env.ME and (.body | startswith("<!-- normascope-sticky-comment -->"))) | .id')
+          id=$(echo "$ids" | tail -n 1)
+          if [ -n "$id" ]; then
+            gh api --silent -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@pr-comment.md
+          elif ! grep -q normascope-quiet-pass pr-comment.md; then
+            gh pr comment ${{ github.event.pull_request.number }} --body-file pr-comment.md
           fi
         env:
           GH_TOKEN: ${{ github.token }}
+          FROM_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
