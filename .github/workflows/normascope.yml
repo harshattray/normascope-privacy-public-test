@@ -1,0 +1,54 @@
+name: Visual check
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    env:
+      NORMASCOPE_REPORT_ARTIFACT: normascope-report
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm start &
+      - run: npx --yes wait-on http://localhost:3000
+      # Only where Chrome or Edge is not already installed:
+      - run: npx playwright install chromium
+      - run: npx norma-scope@0.24.1 check --json --strict
+      - id: report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: normascope-report
+          path: |
+            .bridge/reports/report.html
+            .bridge/reports/summary.json
+            .bridge/diff/
+            !.bridge/diff/*-reference.png
+            .bridge/screenshots/**/*.png
+            .bridge/screenshots/manifest.json
+            .bridge/.cache/privacy/
+            .bridge/.cache/ignore/
+          if-no-files-found: ignore
+          include-hidden-files: true
+      - if: always()
+        run: gh api --paginate "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files" --jq '.[].filename' > .bridge/reports/pull-request-files.txt || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: always()
+        run: npx norma-scope@0.24.1 ci comment --strict > pr-comment.md
+        env:
+          NORMA_REPORT_URL: ${{ steps.report.outputs.artifact-url }}
+      - if: always()
+        run: |
+          if grep -q normascope-quiet-pass pr-comment.md; then
+            gh pr comment ${{ github.event.pull_request.number }} --edit-last --body-file pr-comment.md || true
+          else
+            gh pr comment ${{ github.event.pull_request.number }} --edit-last --create-if-none --body-file pr-comment.md
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

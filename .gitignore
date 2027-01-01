@@ -1,1 +1,8 @@
 node_modules/
+.bridge/screenshots/
+.bridge/reports/
+.bridge/diff/
+.bridge/context/
+.bridge/.cache/
+.bridge/pending/
+.env.local
